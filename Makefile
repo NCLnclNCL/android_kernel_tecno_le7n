@@ -446,7 +446,7 @@ KBUILD_CFLAGS_MODULE  := -DMODULE
 KBUILD_LDFLAGS_MODULE := -T $(srctree)/scripts/module-common.lds
 GCC_PLUGINS_CFLAGS :=
 CLANG_FLAGS :=
-KBUILD_CFLAGS += -Wno-error -Wno-format -Wno-attributes -Wno-ignored-optimization-argument
+KBUILD_CFLAGS += -Wno-format -Wno-attributes -Wno-ignored-optimization-argument
 
 export ARCH SRCARCH CONFIG_SHELL HOSTCC HOSTCFLAGS CROSS_COMPILE AS LD CC
 export CPP AR NM STRIP OBJCOPY OBJDUMP HOSTLDFLAGS HOST_LOADLIBES
