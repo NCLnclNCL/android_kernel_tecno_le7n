@@ -39,42 +39,9 @@ endif
     $(MODULE_NAME)-objs += common/connectivity_build_in_adapter.o
     $(MODULE_NAME)-objs += common/wmt_build_in_adapter.o
 
-    ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
-        $(info $$CONFIG_MTK_COMBO_CHIP is [${CONFIG_MTK_COMBO_CHIP}])
-        MTK_PLATFORM_ID := $(patsubst CONSYS_%,%,$(subst ",,$(CONFIG_MTK_COMBO_CHIP)))
-        $(info MTK_PLATFORM_ID is [${MTK_PLATFORM_ID}])
 
-        # for gen4m options
-        export CONFIG_MTK_COMBO_WIFI_HIF=axi
-	export MTK_COMBO_CHIP=CONNAC
-        export WLAN_CHIP_ID=6768
-        export MTK_ANDROID_WMT=y
-        export MTK_ANDROID_EMI=y
-        export ADAPTOR_OPTS=$(MTK_COMBO_CHIP)
-	export WIFI_IP_SET=1
-	export WIFI_ECO_VER=1
-
-        # Do build-in for xxx.c checking
-        subdir-ccflags-y += -D MTK_WCN_REMOVE_KERNEL_MODULE
-        subdir-ccflags-y += -D MTK_WCN_BUILT_IN_DRIVER
-        obj-y += common/
-        obj-y += wlan/adaptor/
-        obj-y += wlan/core/gen4m/
-
-    endif
-
-# Bluetooth
-obj-$(CONFIG_MTK_COMBO_BT) += bt/mt66xx/legacy/
-
-# FMRadio
-ifeq ($(CONFIG_MTK_FMRADIO),y)
-    export CFG_FM_CHIP_ID=6768
-    export CFG_FM_CHIP=mt6631
-    obj-y += fmradio/
-endif
-
-# GPS
-obj-$(CONFIG_MTK_COMBO_GPS) += gps/
+    # Do build-in for Makefile checking
+    # export CONFIG_WLAN_DRV_BUILD_IN=y
 
 # Otherwise we were called directly from the command line;
 # invoke the kernel build system.
