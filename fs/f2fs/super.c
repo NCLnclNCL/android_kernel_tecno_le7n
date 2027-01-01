@@ -106,7 +106,6 @@ enum {
 	Opt_noinline_dentry,
 	Opt_flush_merge,
 	Opt_noflush_merge,
-	Opt_tran_gc,	/* KG8: Transsion fstab passes tran_gc; accept as no-op */
 	Opt_nobarrier,
 	Opt_fastboot,
 	Opt_extent_cache,
@@ -174,7 +173,6 @@ static match_table_t f2fs_tokens = {
 	{Opt_noinline_dentry, "noinline_dentry"},
 	{Opt_flush_merge, "flush_merge"},
 	{Opt_noflush_merge, "noflush_merge"},
-	{Opt_tran_gc, "tran_gc"},
 	{Opt_nobarrier, "nobarrier"},
 	{Opt_fastboot, "fastboot"},
 	{Opt_extent_cache, "extent_cache"},
@@ -603,9 +601,6 @@ static int parse_options(struct super_block *sb, char *options, bool is_remount)
 			break;
 		case Opt_noflush_merge:
 			clear_opt(sbi, FLUSH_MERGE);
-			break;
-		case Opt_tran_gc:
-			/* KG8: Transsion-specific GC hint, ignored */
 			break;
 		case Opt_nobarrier:
 			set_opt(sbi, NOBARRIER);
