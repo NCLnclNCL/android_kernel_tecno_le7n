@@ -14,6 +14,7 @@
 
 #include <generated/autoconf.h>
 #include <linux/kernel.h>
+#include <linux/export.h>
 #include <linux/init.h>
 #include <linux/module.h>
 #include <linux/slab.h>
@@ -51,6 +52,7 @@
 #include <tcpm.h>
 #include "../../../../misc/mediatek/typec/tcpc/inc/tcpci_core.h"
 #include "mtk_charger_intf.h"
+#include <mt-plat/tran_gc.h>
 
 #ifdef CONFIG_MTK_REVERSE_CHG_ENABLE
 #define REVERSE_CHG_SOURCE				0X01
@@ -962,6 +964,21 @@ static struct platform_driver mt_charger_driver = {
 		.of_match_table = mt_charger_match,
 	},
 };
+
+int tran_get_charger_type(void)
+{
+	struct mt_charger *mtk_chg;
+	struct power_supply *psy = power_supply_get_by_name("charger");
+	int res;
+
+	mtk_chg = power_supply_get_drvdata(psy);
+	if (!mtk_chg->chg_online)
+		return 0;
+	res = mtk_chg->chg_type > CHARGING_HOST;
+	printk("tran_get_charger_type res is %d\n", res);
+	return res;
+}
+EXPORT_SYMBOL(tran_get_charger_type);
 
 /* Legacy api to prevent build error */
 bool upmu_is_chr_det(void)

@@ -65,7 +65,7 @@
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
 #include <linux/reboot.h>
-
+#include <mt-plat/tran_gc.h>
 #include <mt-plat/charger_type.h>
 #include <mt-plat/mtk_battery.h>
 #include <mt-plat/mtk_boot.h>
@@ -3998,6 +3998,7 @@ static int mtk_charger_probe(struct platform_device *pdev)
 	power_supply_reg_notifier(&info->psy_nb);
 
 	srcu_init_notifier_head(&info->evt_nh);
+	tran_charge_nf = &info->evt_nh;
 	ret = mtk_charger_setup_files(pdev);
 	if (ret)
 		chr_err("Error creating sysfs interface\n");

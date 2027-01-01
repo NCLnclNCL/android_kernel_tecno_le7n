@@ -24,6 +24,8 @@
 #include <linux/sysfs.h>
 #include <linux/quota.h>
 #include <linux/unicode.h>
+#include <linux/export.h>
+
 
 #include "f2fs.h"
 #include "node.h"
@@ -3253,6 +3255,8 @@ int f2fs_commit_super(struct f2fs_sb_info *sbi, bool recover)
 	brelse(bh);
 	return err;
 }
+EXPORT_SYMBOL(f2fs_commit_super);
+
 
 static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
 {
